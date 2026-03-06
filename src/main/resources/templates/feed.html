@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Моя лента</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .post {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .post-author {
+            color: #007bff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+        .nav a { margin-left: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📰 Моя лента</h1>
+        <div class="nav">
+            <a href="/">Главная</a>
+            <a href="/create-post">➕ Создать пост</a>
+            <a href="/requests">📨 Запросы</a>
+            <a href="/logout">🚪 Выйти</a>
+        </div>
+    </div>
+
+    <div th:if="${posts.isEmpty()}">
+        <div class="empty-state">
+            <p>😢 В ленте пока нет постов</p>
+            <p>Подпишись на авторов, чтобы видеть их посты здесь!</p>
+        </div>
+    </div>
+
+    <div th:each="post : ${posts}" class="post">
+        <div class="post-title" th:text="${post.title}">Заголовок</div>
+        <div class="post-meta">
+            Автор: <a th:href="@{'/profile/' + ${post.author.username}}"
+                      class="post-author"
+                      th:text="${post.author.username}">Автор</a>
+            | Дата: <span th:text="${#temporals.format(post.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2024</span>
+        </div>
+        <div class="post-content" th:text="${post.content}">Текст</div>
+    </div>
+</div>
+</body>
+</html>

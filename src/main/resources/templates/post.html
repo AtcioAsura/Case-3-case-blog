@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${post.title}">Пост</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .nav a { margin-left: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📝 Мой блог</h1>
+        <div class="nav">
+            <a href="/">Главная</a>
+            <a href="/feed">📰 Моя лента</a>
+            <a href="/requests">📨 Запросы</a>
+            <a href="/create-post">➕ Создать пост</a>
+            <a th:if="${session.userId != null}" th:href="@{'/profile/id/' + ${session.userId}}">👤 Мой профиль</a>
+            <a th:if="${session.userId != null}" href="/logout">🚪 Выйти</a>
+            <a th:if="${session.userId == null}" href="/login">🔑 Войти</a>
+        </div>
+    </div>
+
+    <h1 th:text="${post.title}">Заголовок</h1>
+    <p><strong>Автор:</strong> <span th:text="${post.author.username}">Автор</span></p>
+    <p><strong>Дата:</strong> <span th:text="${#temporals.format(post.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2024</span></p>
+    <p th:text="${post.content}">Текст</p>
+
+    <h3>Комментарии</h3>
+    <div th:each="comment : ${comments}">
+        <p><strong th:text="${comment.author.username}">Автор</strong> - <span th:text="${#temporals.format(comment.createdAt, 'dd.MM.yyyy HH:mm')}">дата</span></p>
+        <p th:text="${comment.content}">комментарий</p>
+        <hr>
+    </div>
+
+    <h3>Оставить комментарий</h3>
+    <form th:action="@{'/post/' + ${post.id} + '/comment'}" method="post">
+        <textarea name="content" rows="4" cols="50" placeholder="Напишите комментарий..." required></textarea>
+        <br>
+        <button type="submit">Отправить</button>
+    </form>
+
+    <br>
+    <a href="/">На главную</a>
+</div>
+
+</body>
+</html>
